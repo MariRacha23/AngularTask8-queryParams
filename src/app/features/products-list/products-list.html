@@ -1,0 +1,11 @@
+<div class="products-grid">
+    @for (product of products(); track product._id) {
+    <div class="product-card" [routerLink]="['/product-detail']" [queryParams]="{ id: product._id }">
+
+        <img [src]="product.thumbnail" [alt]="product.title">
+        <h3>{{ product.title }}</h3>
+        <p class="price">{{ product.price.current | currency:'USD' }}</p>
+
+        <button class="view-btn">View Details</button>
+    </div> }
+</div>

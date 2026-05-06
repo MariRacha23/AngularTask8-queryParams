@@ -1,0 +1,16 @@
+@if (product()) {
+<div class="product-detail-container">
+  <img [src]="product().thumbnail" [alt]="product().title">
+  <div class="product-detail">
+    <h1>{{ product().title }}</h1>
+    <p>{{ product().description }}</p>
+    <div class="price">{{ product().price.current | currency }}</div>
+
+    <button routerLink="/products">Back to Shop</button>
+  </div>
+</div>
+} @else if (errorMessage) {
+<p>Product not found!</p>
+} @else {
+<p>Loading...</p>
+}
